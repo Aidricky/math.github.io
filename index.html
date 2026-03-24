@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Games Website</title>
+
+<style>
+body{margin:0;font-family:Arial;background:#0f172a;color:white;text-align:center}
+header{padding:20px;font-size:2em;background:#1e293b}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;padding:20px}
+.card{background:#1e293b;padding:20px;border-radius:16px;cursor:pointer}
+#gameScreen{display:none;padding:20px}
+button{padding:10px 15px;border:none;border-radius:8px;background:#38bdf8;cursor:pointer}
+canvas{background:black}
+iframe{border:none;border-radius:12px}
+</style>
+</head>
+
+<body>
+
+<header>🎮 Games Website</header>
+
+<div id="menu">
+  <div class="grid">
+    <div class="card" onclick="openGame('click')">Click Game</div>
+    <div class="card" onclick="openGame('snake')">Snake</div>
+    <div class="card" onclick="openGame('moto')">Moto X3M</div>
+    <div class="card" onclick="openGame('slope')">Slope</div>
+    <div class="card" onclick="openGame('subway')">Subway Surfers</div>
+  </div>
+</div>
+
+<div id="gameScreen">
+  <button onclick="goBack()">⬅ Back</button>
+  <div id="gameContainer"></div>
+</div>
+
+<script>
+function openGame(game){
+  document.getElementById('menu').style.display='none';
+  document.getElementById('gameScreen').style.display='block';
+  const container=document.getElementById('gameContainer');
+  container.innerHTML='';
+
+  if(game==='click'){
+    container.innerHTML=`<h2>Click Game</h2><p id="score">0</p><button onclick="addScore()">Click</button>`;
+  }
+
+  if(game==='snake'){
+    container.innerHTML=`<h2>Snake</h2><canvas id="snake" width="300" height="300"></canvas>`;
+    startSnake();
+  }
+
+  if(game==='moto'){
+    container.innerHTML=`<h2>Moto X3M</h2>
+    <iframe src="https://www.crazygames.com/embed/moto-x3m" width="600" height="400"></iframe>`;
+  }
+
+  if(game==='slope'){
+    container.innerHTML=`<h2>Slope</h2>
+    <iframe src="https://ubg365.github.io/slope/" width="600" height="400"></iframe>`;
+  }
+
+  if(game==='subway'){
+    container.innerHTML=`<h2>Subway Surfers</h2>
+    <iframe src="https://ubg365.github.io/subway-surfers/" width="600" height="400"></iframe>`;
+  }
+}
+
+function goBack(){
+  document.getElementById('menu').style.display='block';
+  document.getElementById('gameScreen').style.display='none';
+}
+
+// Click Game
+let score=0;
+function addScore(){
+  score++;
+  document.getElementById('score').innerText=score;
+}
+
+// Snake Game
+function startSnake(){
+const canvas=document.getElementById('snake');
+const ctx=canvas.getContext('2d');
+let snake=[{x:150,y:150}];
+let dx=10,dy=0;
+let food={x:100,y:100};
+
+document.onkeydown=e=>{
+ if(e.key==='ArrowUp'){dx=0;dy=-10}
+ if(e.key==='ArrowDown'){dx=0;dy=10}
+ if(e.key==='ArrowLeft'){dx=-10;dy=0}
+ if(e.key==='ArrowRight'){dx=10;dy=0}
+};
+
+function draw(){
+ ctx.fillRect(0,0,300,300);
+ ctx.fillStyle='lime';
+ snake.forEach(p=>ctx.fillRect(p.x,p.y,10,10));
+ ctx.fillStyle='red';
+ ctx.fillRect(food.x,food.y,10,10);
+
+ let head={x:snake[0].x+dx,y:snake[0].y+dy};
+ snake.unshift(head);
+
+ if(head.x===food.x&&head.y===food.y){
+  food={x:Math.floor(Math.random()*30)*10,y:Math.floor(Math.random()*30)*10};
+ }else{snake.pop();}
+}
+setInterval(draw,100);
+}
+</script>
+
+</body>
+</html>
